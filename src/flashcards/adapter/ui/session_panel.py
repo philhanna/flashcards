@@ -1,4 +1,4 @@
-# flashcards.adapter.driving.ui.session_panel
+# flashcards.adapter.ui.session_panel
 
 from __future__ import annotations
 
@@ -7,14 +7,14 @@ from typing import TYPE_CHECKING
 from PyQt6.QtCore import pyqtSignal
 from PyQt6.QtWidgets import QVBoxLayout, QWidget
 
-from flashcards.adapter.driving.ui.session_state import SessionState
+from flashcards.adapter.ui.session_state import SessionState
 from flashcards.domain.deck import Deck
 from flashcards.domain.session.deck_session import DeckSession
 from flashcards.domain.session.session import Session
 from flashcards.usecase.study_session import StudySession
 
 if TYPE_CHECKING:
-    from flashcards.adapter.driving.ui.main_window import MainWindow
+    from flashcards.adapter.ui.main_window import MainWindow
 
 
 class SessionPanel(QWidget):
@@ -31,9 +31,9 @@ class SessionPanel(QWidget):
         layout = QVBoxLayout(self)
         layout.setContentsMargins(4, 4, 4, 4)
 
-        from flashcards.adapter.driving.ui.card_panel import CardPanel
-        from flashcards.adapter.driving.ui.button_panel import ButtonPanel
-        from flashcards.adapter.driving.ui.status_bar import StatusBar
+        from flashcards.adapter.ui.card_panel import CardPanel
+        from flashcards.adapter.ui.button_panel import ButtonPanel
+        from flashcards.adapter.ui.status_bar import StatusBar
 
         self._card_panel = CardPanel(self)
         layout.addWidget(self._card_panel, stretch=1)
@@ -98,7 +98,7 @@ class SessionPanel(QWidget):
         self._set_state(state)
 
     def _display_statistics(self) -> None:
-        from flashcards.adapter.driving.ui.summary_panel import SummaryPanel
+        from flashcards.adapter.ui.summary_panel import SummaryPanel
         self._main_window.setCentralWidget(SummaryPanel(self._main_window, self))
 
     def restart(self) -> None:

@@ -1,4 +1,4 @@
-# flashcards.adapter.driving.ui.card_panel
+# flashcards.adapter.ui.card_panel
 
 from __future__ import annotations
 
@@ -7,11 +7,11 @@ from typing import TYPE_CHECKING
 from PyQt6.QtCore import Qt
 from PyQt6.QtWidgets import QFrame, QLabel, QSizePolicy, QVBoxLayout, QWidget
 
-from flashcards.adapter.driving.ui.session_state import SessionState
+from flashcards.adapter.ui.session_state import SessionState
 from flashcards.domain.card_history import CardHistory
 
 if TYPE_CHECKING:
-    from flashcards.adapter.driving.ui.session_panel import SessionPanel
+    from flashcards.adapter.ui.session_panel import SessionPanel
 
 
 class CardPanel(QWidget):

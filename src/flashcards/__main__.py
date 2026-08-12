@@ -5,7 +5,7 @@ import sys
 
 from PyQt6.QtWidgets import QApplication
 
-from flashcards.adapter.driving.ui.main_window import MainWindow
+from flashcards.adapter.ui.main_window import MainWindow
 
 
 def main() -> None:

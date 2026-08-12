@@ -1,4 +1,4 @@
-# flashcards.adapter.driving.ui.review_mode_checkbox
+# flashcards.adapter.ui.review_mode_checkbox
 
 from __future__ import annotations
 
@@ -6,10 +6,10 @@ from typing import TYPE_CHECKING
 
 from PyQt6.QtWidgets import QCheckBox
 
-from flashcards.adapter.driving.ui.session_state import SessionState
+from flashcards.adapter.ui.session_state import SessionState
 
 if TYPE_CHECKING:
-    from flashcards.adapter.driving.ui.session_panel import SessionPanel
+    from flashcards.adapter.ui.session_panel import SessionPanel
 
 
 class ReviewModeCheckbox(QCheckBox):

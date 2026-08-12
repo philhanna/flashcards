@@ -1,4 +1,4 @@
-# flashcards.adapter.driving.ui.main_window
+# flashcards.adapter.ui.main_window
 
 from __future__ import annotations
 
@@ -9,8 +9,8 @@ from pathlib import Path
 from PyQt6.QtGui import QIcon
 from PyQt6.QtWidgets import QMainWindow, QMessageBox
 
-from flashcards.adapter.driving.ui.configuration import Configuration
-from flashcards.adapter.driving.ui.menus.app_menu_bar import build_menu_bar
+from flashcards.adapter.ui.configuration import Configuration
+from flashcards.adapter.ui.menus.app_menu_bar import build_menu_bar
 
 
 class MainWindow(QMainWindow):
@@ -30,7 +30,7 @@ class MainWindow(QMainWindow):
         )
 
         icon_ref = (
-            importlib.resources.files("flashcards.adapter.driving.ui")
+            importlib.resources.files("flashcards.adapter.ui")
             .joinpath("resources")
             .joinpath("cardicon.png")
         )
@@ -48,7 +48,7 @@ class MainWindow(QMainWindow):
         event.accept()
 
     def do_open(self) -> None:
-        from flashcards.adapter.driving.ui.open_dialog_handler import OpenDialogHandler
+        from flashcards.adapter.ui.open_dialog_handler import OpenDialogHandler
         OpenDialogHandler(self).run()
 
     def do_restart(self) -> None:
@@ -94,8 +94,8 @@ class MainWindow(QMainWindow):
             self._start_session(path)
 
     def _start_session(self, path: Path) -> None:
-        from flashcards.adapter.driven.sqlite.sqlite_deck_loader import SqliteDeckLoader
-        from flashcards.adapter.driving.ui.session_panel import SessionPanel
+        from flashcards.adapter.sqlite.sqlite_deck_loader import SqliteDeckLoader
+        from flashcards.adapter.ui.session_panel import SessionPanel
         from flashcards.domain.exceptions import ApplicationException
         try:
             deck = SqliteDeckLoader().load(path)

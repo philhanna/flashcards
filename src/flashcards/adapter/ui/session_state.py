@@ -1,4 +1,4 @@
-# flashcards.adapter.driving.ui.session_state
+# flashcards.adapter.ui.session_state
 
 import enum
 

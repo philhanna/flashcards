@@ -1,4 +1,4 @@
-# flashcards.adapter.driving.ui.status_bar
+# flashcards.adapter.ui.status_bar
 
 from __future__ import annotations
 
@@ -6,12 +6,12 @@ from typing import TYPE_CHECKING
 
 from PyQt6.QtWidgets import QFrame, QHBoxLayout
 
-from flashcards.adapter.driving.ui.card_progress_panel import CardProgressPanel
-from flashcards.adapter.driving.ui.card_stats_panel import CardStatsPanel
-from flashcards.adapter.driving.ui.review_mode_checkbox import ReviewModeCheckbox
+from flashcards.adapter.ui.card_progress_panel import CardProgressPanel
+from flashcards.adapter.ui.card_stats_panel import CardStatsPanel
+from flashcards.adapter.ui.review_mode_checkbox import ReviewModeCheckbox
 
 if TYPE_CHECKING:
-    from flashcards.adapter.driving.ui.session_panel import SessionPanel
+    from flashcards.adapter.ui.session_panel import SessionPanel
 
 
 class StatusBar(QFrame):

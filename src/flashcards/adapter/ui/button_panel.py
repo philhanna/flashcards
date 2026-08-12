@@ -1,4 +1,4 @@
-# flashcards.adapter.driving.ui.button_panel
+# flashcards.adapter.ui.button_panel
 
 from __future__ import annotations
 
@@ -6,10 +6,10 @@ from typing import TYPE_CHECKING
 
 from PyQt6.QtWidgets import QHBoxLayout, QPushButton, QWidget
 
-from flashcards.adapter.driving.ui.session_state import SessionState
+from flashcards.adapter.ui.session_state import SessionState
 
 if TYPE_CHECKING:
-    from flashcards.adapter.driving.ui.session_panel import SessionPanel
+    from flashcards.adapter.ui.session_panel import SessionPanel
 
 
 class ButtonPanel(QWidget):

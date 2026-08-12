@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from flashcards.adapter.driven.sqlite.sqlite_deck_loader import SqliteDeckLoader
+from flashcards.adapter.sqlite.sqlite_deck_loader import SqliteDeckLoader
 from flashcards.domain.exceptions import ApplicationException, EmptyDeckException
 
 

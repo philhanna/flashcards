@@ -1,4 +1,4 @@
-# flashcards.adapter.driving.ui.menus.app_menu_bar
+# flashcards.adapter.ui.menus.app_menu_bar
 
 from __future__ import annotations
 
@@ -6,12 +6,12 @@ from typing import TYPE_CHECKING
 
 from PyQt6.QtWidgets import QMenuBar
 
-from flashcards.adapter.driving.ui.menus.file_menu import build_file_menu
-from flashcards.adapter.driving.ui.menus.help_menu import build_help_menu
-from flashcards.adapter.driving.ui.menus.view_menu import build_view_menu
+from flashcards.adapter.ui.menus.file_menu import build_file_menu
+from flashcards.adapter.ui.menus.help_menu import build_help_menu
+from flashcards.adapter.ui.menus.view_menu import build_view_menu
 
 if TYPE_CHECKING:
-    from flashcards.adapter.driving.ui.main_window import MainWindow
+    from flashcards.adapter.ui.main_window import MainWindow
 
 
 def build_menu_bar(main_window: MainWindow) -> None:

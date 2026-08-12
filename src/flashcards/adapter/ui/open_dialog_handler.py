@@ -1,4 +1,4 @@
-# flashcards.adapter.driving.ui.open_dialog_handler
+# flashcards.adapter.ui.open_dialog_handler
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING
 from PyQt6.QtWidgets import QFileDialog
 
 if TYPE_CHECKING:
-    from flashcards.adapter.driving.ui.main_window import MainWindow
+    from flashcards.adapter.ui.main_window import MainWindow
 
 
 class OpenDialogHandler:

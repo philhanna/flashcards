@@ -1,4 +1,4 @@
-# flashcards.adapter.driving.ui.configuration
+# flashcards.adapter.ui.configuration
 
 import configparser
 import importlib.resources
@@ -16,7 +16,7 @@ class Configuration:
 
         # Load bundled defaults from sample.properties
         sample = (
-            importlib.resources.files("flashcards.adapter.driving.ui")
+            importlib.resources.files("flashcards.adapter.ui")
             .joinpath("resources")
             .joinpath("sample.properties")
         )

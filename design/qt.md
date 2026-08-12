@@ -107,7 +107,7 @@ QApplication
 
 ### `MainWindow` — `QMainWindow`
 
-**File:** `adapter/driving/ui/main_window.py`
+**File:** `adapter/ui/main_window.py`
 
 `QMainWindow` is a special top-level widget that provides a menu bar, a status bar, and
 a *central widget* slot. The central widget fills the main content area.
@@ -149,7 +149,7 @@ loaded. References to them are stored as attributes on `MainWindow`
 
 ### `SessionPanel` — `QWidget` with custom signals
 
-**File:** `adapter/driving/ui/session_panel.py`
+**File:** `adapter/ui/session_panel.py`
 
 This is the hub of the study UI. It owns the `StudySession` use case and coordinates
 all child panels through two custom signals:
@@ -178,7 +178,7 @@ height) and a fixed-height lower strip containing `ButtonPanel` and `StatusBar`.
 
 ### `CardPanel` — `QWidget`
 
-**File:** `adapter/driving/ui/card_panel.py`
+**File:** `adapter/ui/card_panel.py`
 
 Displays the question and answer as two `QLabel` widgets stacked vertically. Each label:
 
@@ -196,7 +196,7 @@ and shown when the state is `SHOWING_ANSWER` or `REVIEW_MODE`.
 
 ### `ButtonPanel` — `QWidget`
 
-**File:** `adapter/driving/ui/button_panel.py`
+**File:** `adapter/ui/button_panel.py`
 
 Two `QPushButton` widgets in a `QHBoxLayout`. The buttons change their labels and
 behavior depending on the session state:
@@ -213,7 +213,7 @@ which action to call on `SessionPanel`.
 
 ### `StatusBar` — `QFrame`
 
-**File:** `adapter/driving/ui/status_bar.py`
+**File:** `adapter/ui/status_bar.py`
 
 A `QFrame` with `Shape.Panel` and `Shadow.Sunken` to give it a recessed look — the
 standard Qt idiom for a status bar. It uses `QHBoxLayout` to place three child widgets
@@ -224,7 +224,7 @@ a plain `QFrame` used as a custom status area inside `SessionPanel`.
 
 ### `CardProgressPanel` — `QWidget`
 
-**File:** `adapter/driving/ui/card_progress_panel.py`
+**File:** `adapter/ui/card_progress_panel.py`
 
 A single bold `QLabel` showing "Card N of M. Average X.XX seconds per card."
 
@@ -241,7 +241,7 @@ session is complete.
 
 ### `CardStatsPanel` — `QWidget`
 
-**File:** `adapter/driving/ui/card_stats_panel.py`
+**File:** `adapter/ui/card_stats_panel.py`
 
 A single `QLabel` that shows text like "Last answered right, missed once before" for
 the current card. It reads `card.statistics` on every `card_changed` event. Hides
@@ -249,7 +249,7 @@ itself during `REVIEW_MODE` and `SESSION_COMPLETE`.
 
 ### `ReviewModeCheckbox` — `QCheckBox`
 
-**File:** `adapter/driving/ui/review_mode_checkbox.py`
+**File:** `adapter/ui/review_mode_checkbox.py`
 
 A single checkbox labelled "Review mode". It subclasses `QCheckBox` directly.
 
@@ -262,7 +262,7 @@ It listens to two signals:
 
 ### `SummaryPanel` — `QWidget`
 
-**File:** `adapter/driving/ui/summary_panel.py`
+**File:** `adapter/ui/summary_panel.py`
 
 Shown when the session ends, replacing `SessionPanel` as the central widget. Contains:
 
@@ -273,7 +273,7 @@ Shown when the session ends, replacing `SessionPanel` as the central widget. Con
 
 ### `SummaryButtonPanel` — `QWidget`
 
-**File:** `adapter/driving/ui/summary_button_panel.py`
+**File:** `adapter/ui/summary_button_panel.py`
 
 Two `QPushButton` widgets in an `QHBoxLayout`. Restart calls
 `session_panel.restart()`, which tells `MainWindow` to reload the same file from disk.
@@ -282,7 +282,7 @@ to clear the central widget.
 
 ### `QFileDialog` (used by `OpenDialogHandler`)
 
-**File:** `adapter/driving/ui/open_dialog_handler.py`
+**File:** `adapter/ui/open_dialog_handler.py`
 
 `QFileDialog.getOpenFileName()` is a static convenience method that shows the OS
 native file-picker dialog and returns the selected path (or an empty string if the user

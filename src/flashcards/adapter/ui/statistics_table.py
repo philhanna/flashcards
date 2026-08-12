@@ -1,4 +1,4 @@
-# flashcards.adapter.driving.ui.statistics_table
+# flashcards.adapter.ui.statistics_table
 
 from __future__ import annotations
 
