@@ -1,10 +1,11 @@
 # tests.domain.test_deck_session
 
 import pytest
-from typing import Sequence
+from typing import Mapping, Sequence
 
 from flashcards.domain.card import BasicCard, Card
 from flashcards.domain.deck import Deck
+from flashcards.domain.deck_asset import DeckAsset
 from flashcards.domain.session.deck_session import DeckSession
 
 
@@ -19,6 +20,10 @@ class _SimpleDeck(Deck):
     @property
     def cards(self) -> Sequence[Card]:
         return self._cards
+
+    @property
+    def assets(self) -> Mapping[str, DeckAsset]:
+        return {}
 
 
 def _make_deck(*questions: str) -> Deck:
