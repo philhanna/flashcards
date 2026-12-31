@@ -7,11 +7,13 @@ class Card(ABC):
 
     @property
     @abstractmethod
-    def question(self) -> str: ...
+    def question(self) -> str:
+        """Markdown source for the question."""
 
     @property
     @abstractmethod
-    def answer(self) -> str: ...
+    def answer(self) -> str:
+        """Markdown source for the answer."""
 
 
 class BasicCard(Card):

@@ -7,6 +7,7 @@ question-and-answer memorization is useful.
 ## Features
 
 - **SQLite decks** — card decks are stored as SQLite database files (`.db`)
+- **Markdown cards** — use formatted text and embedded images on either side of a card
 - **Flip interaction** — each card shows a question; click *Flip* to reveal the answer
 - **Right / Wrong tracking** — mark each answer as right or wrong; missed cards are
   re-inserted and reshuffled into the remaining deck so you keep seeing them until you
@@ -59,6 +60,30 @@ CREATE TABLE card (
   position INTEGER NOT NULL DEFAULT 0
 );
 ```
+
+### Images in questions and answers
+
+Questions and answers accept Markdown. Use `![Map](asset:map.png)` on its own
+for an image-only card face, or combine it with headings, lists and other text.
+The image travels with the deck. Existing decks need no migration.
+
+To add an image, open your deck in the SQLite command-line shell and run
+the following commands from the directory containing `map.png`. The shell
+provides the `readfile()` function.
+
+```sql
+CREATE TABLE IF NOT EXISTS asset (
+  name      TEXT PRIMARY KEY,
+  mime_type TEXT NOT NULL,
+  data      BLOB NOT NULL
+);
+INSERT INTO asset VALUES ('map.png', 'image/png', readfile('map.png'));
+INSERT INTO card (question, answer)
+VALUES ('![Map](asset:map.png)', 'Your answer here');
+```
+
+Only `asset:` images from the open deck are displayed. Missing or unreadable
+images show a placeholder. The viewer ignores raw HTML and disables link navigation.
 
 ## Sample decks
 

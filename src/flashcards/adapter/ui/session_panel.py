@@ -35,7 +35,7 @@ class SessionPanel(QWidget):
         from flashcards.adapter.ui.button_panel import ButtonPanel
         from flashcards.adapter.ui.status_bar import StatusBar
 
-        self._card_panel = CardPanel(self)
+        self._card_panel = CardPanel(self, deck.assets)
         layout.addWidget(self._card_panel, stretch=1)
 
         lower = QWidget()

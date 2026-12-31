@@ -1,11 +1,13 @@
 # flashcards.adapter.sqlite.sqlite_deck
 
 import sqlite3
+from contextlib import closing
 from pathlib import Path
-from typing import Sequence
+from typing import Mapping, Sequence
 
 from flashcards.domain.card import BasicCard, Card
 from flashcards.domain.deck import Deck
+from flashcards.domain.deck_asset import DeckAsset
 from flashcards.domain.exceptions import ApplicationException, EmptyDeckException, InvalidCardException
 
 
@@ -13,12 +15,11 @@ class SqliteDeck(Deck):
 
     def __init__(self, path: Path) -> None:
         try:
-            conn = sqlite3.connect(path)
-            conn.row_factory = sqlite3.Row
-            with conn:
+            with closing(sqlite3.connect(path)) as conn:
+                conn.row_factory = sqlite3.Row
                 self._title = self._load_title(conn)
                 self._cards = self._load_cards(conn, path.name)
-            conn.close()
+                self._assets = self._load_assets(conn)
         except (ApplicationException, EmptyDeckException, InvalidCardException):
             raise
         except Exception as e:
@@ -47,6 +48,18 @@ class SqliteDeck(Deck):
             raise EmptyDeckException("Empty deck - no cards found")
         return cards
 
+    @staticmethod
+    def _load_assets(conn: sqlite3.Connection) -> dict[str, DeckAsset]:
+        table = conn.execute(
+            "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'asset' COLLATE NOCASE"
+        ).fetchone()
+        if table is None:
+            return {}
+        return {
+            row["name"]: DeckAsset(row["mime_type"], row["data"])
+            for row in conn.execute("SELECT name, mime_type, data FROM asset")
+        }
+
     @property
     def title(self) -> str:
         return self._title
@@ -54,3 +67,7 @@ class SqliteDeck(Deck):
     @property
     def cards(self) -> Sequence[Card]:
         return self._cards
+
+    @property
+    def assets(self) -> Mapping[str, DeckAsset]:
+        return self._assets
